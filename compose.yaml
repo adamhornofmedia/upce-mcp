@@ -1,0 +1,22 @@
+services:
+  upce-mcp:
+    build:
+      context: .
+      network: host # firewall na VPS blokuje odchozí provoz z Docker sítí
+    image: upce-mcp:local
+    env_file: .env
+    # Aplikace poslouchá jen na 127.0.0.1, ven ji pouští Caddy na portu 8448.
+    network_mode: host
+    restart: unless-stopped
+    init: true
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 256m
+    volumes: ["data:/data"]
+    logging:
+      driver: json-file
+      options: { max-size: 5m, max-file: "3" }
+volumes:
+  data:

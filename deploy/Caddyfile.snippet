@@ -1,0 +1,12 @@
+
+# upce-mcp: jen tailnet. Bez logu pozadavku: navrat ze STAGu nese ticket v adrese.
+vps.example.ts.net:8448 {
+	bind 0.0.0.0
+	header Strict-Transport-Security "max-age=31536000"
+	request_body {
+		max_size 5MB
+	}
+	reverse_proxy 127.0.0.1:3020 {
+		flush_interval -1
+	}
+}
