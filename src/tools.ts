@@ -50,7 +50,7 @@ export function createServer(d: Deps): McpServer {
       return { content: [{ type: "text" as const, text: s + warn }] };
     } catch (e) {
       let msg = "Neočekávaná chyba serveru.";
-      if (e instanceof AuthError) msg = `${e.message} Otevři v zařízení s Tailscale tento odkaz a přihlas se (platí 15 minut): ${d.login.link()}`;
+      if (e instanceof AuthError) msg = `${e.message} Otevři v prohlížeči tento odkaz a přihlas se (platí 15 minut): ${d.login.link()}`;
       else if (e instanceof UserError) msg = e.message;
       else console.error("chyba toolu:", e instanceof Error ? `${e.name}: ${e.message}` : "neznámá");
       return { content: [{ type: "text" as const, text: msg }], isError: true };
@@ -246,8 +246,8 @@ export function createServer(d: Deps): McpServer {
     return [`${human(from)} až ${human(to)} (teď je ${human(nowLocal())})`, ...warn, byDay(items) || "Nic naplánovaného.", ...(other.length ? [`${UNCONFIRMED}\n${byDay(other)}`] : [])].join("\n\n");
   }));
 
-  server.registerTool("login_link", { description: "Odkaz pro obnovení přihlášení do STAGu a Moodlu v prohlížeči (platí 15 minut, funguje jen v Tailscale). Použij, když přihlášení vypršelo nebo brzy vyprší.", inputSchema: z.object({}), annotations: { readOnlyHint: true } },
-    () => reply(async () => `Otevři v zařízení s Tailscale a přihlas se školním účtem: ${d.login.link()}`));
+  server.registerTool("login_link", { description: "Odkaz pro obnovení přihlášení do STAGu a Moodlu v prohlížeči (platí 15 minut, zařízení se musí dostat na adresu serveru). Použij, když přihlášení vypršelo nebo brzy vyprší.", inputSchema: z.object({}), annotations: { readOnlyHint: true } },
+    () => reply(async () => `Otevři v prohlížeči a přihlas se školním účtem: ${d.login.link()}`));
 
   return server;
 }
