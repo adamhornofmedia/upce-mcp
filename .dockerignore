@@ -3,6 +3,7 @@
 .git
 node_modules
 dist
+release
 data
 pruzkum
 *.md
