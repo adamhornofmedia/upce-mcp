@@ -4,7 +4,7 @@ Osobní MCP server pro Moodle a IS/STAG Univerzity Pardubice (jeden uživatel). 
 
 > **Neoficiální projekt.** Není spojený s Univerzitou Pardubice ani jí není schválený. Používáš ho na vlastní odpovědnost.
 >
-> **Přihlašování a odhlašování zkoušek zatím nebylo vyzkoušené naživo**, jen v testech proti napodobenině STAGu. Výsledek si vždy ověř přímo ve STAGu.
+> **Přihlašování na termín bylo 19. 12. 2026 ověřené naživo** skutečným zápisem ve STAGu: náhled, potvrzení a ověření zpětným načtením proběhly podle návrhu. Odhlašování zatím naživo vyzkoušené nebylo, jen v testech proti napodobenině STAGu. Výsledek si vždy ověř přímo ve STAGu.
 
 ## Rychlý start: lokálně v Claude Code
 Potřebuješ jen [Node.js](https://nodejs.org) 24 nebo novější. Docker, server ani `.env` ne.
